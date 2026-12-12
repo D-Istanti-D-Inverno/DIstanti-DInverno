@@ -57,6 +57,8 @@ body.playing #film{opacity:1;pointer-events:auto}
 /* end */
 .end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px 12%;text-align:center;background:linear-gradient(transparent 5%,rgba(0,0,0,.93) 40%);opacity:0;pointer-events:none}
 .end .about{max-width:34ch;margin-bottom:26px}.end .about .lab{font-size:9.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.6;margin-bottom:10px;padding-left:.3em}.end .about .tx{font-size:13px;line-height:1.55;opacity:.9}
+.end{transition:opacity 1s ease}.end>*{transition:opacity 1s ease}
+.end.pre:not(.show){opacity:1;background:linear-gradient(transparent 15%,rgba(0,0,0,.82) 40%,rgba(0,0,0,.82) 62%,transparent 82%)}.end.pre:not(.show)>:not(.about){opacity:0}
 .end.show{opacity:1;pointer-events:auto}
 .end p{font-family:Corm;font-style:italic;font-size:30px;line-height:1.2}
 .end .sub{font-size:10px;letter-spacing:.3em;text-transform:uppercase;opacity:.7;margin-top:12px;line-height:2;padding-left:.3em}
@@ -89,10 +91,10 @@ x.globalAlpha=.18+p.z*.6;x.beginPath();x.arc(p.x*W,p.y*H,p.r*d,0,6.3);x.fill()}x
 
 (function(){var B=document.body,v=document.querySelector('video'),intro=document.getElementById('intro'),scr=document.querySelector('.screen'),
 prog=document.querySelector('.prog'),end=document.querySelector('.end'),again=document.querySelector('.again'),pz=document.querySelector('.paused');
-function go(){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});B.classList.add('playing');end.classList.remove('show');pz.classList.remove('on')}
+function go(){v.muted=false;var p=v.play();if(p&&p.catch)p.catch(function(){});B.classList.add('playing');end.classList.remove('show');pz.classList.remove('on');if(!v.duration||v.duration-v.currentTime>8)end.classList.remove('pre')}
 intro.addEventListener('click',go);
 scr.addEventListener('click',function(e){if(end.classList.contains('show'))return;if(v.paused){go()}else{v.pause();pz.classList.add('on')}});
 again.addEventListener('click',function(e){e.stopPropagation();v.currentTime=0;go()});
-v.addEventListener('timeupdate',function(){if(v.duration)prog.style.width=(v.currentTime/v.duration*100)+'%'});
+v.addEventListener('timeupdate',function(){if(v.duration){prog.style.width=(v.currentTime/v.duration*100)+'%';end.classList.toggle('pre',v.duration-v.currentTime<=8)}});
 v.addEventListener('ended',function(){end.classList.add('show')});})();
 </script></body></html>
