@@ -80,4 +80,5 @@ f.sort(function(a,b){return a.z-b.z});var t0=0;
 for(var i=0;i<f.length;i++){var p=f[i];p.y+=p.s*dt*d*.9/H;p.x+=(wind*p.z*.6+Math.sin(p.w)*.15)*dt/W*d;p.w+=.012*p.k*dt;
 if(p.y>1.02){p.y=-.02;p.x=Math.random()}if(p.x>1.02)p.x=-.02;if(p.x<-.02)p.x=1.02;
 x.globalAlpha=.18+p.z*.6;x.beginPath();x.arc(p.x*W,p.y*H,p.r*d,0,6.3);x.fill()}x.globalAlpha=1;requestAnimationFrame(t)})(0)})();
-</script></body></html>
+</script>
+<script data-goatcounter="https://d-istanti-d-inverno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

@@ -93,5 +93,8 @@ intro.addEventListener('click',go);
 scr.addEventListener('click',function(e){if(end.classList.contains('show'))return;if(v.paused){go()}else{v.pause();pz.classList.add('on')}});
 again.addEventListener('click',function(e){e.stopPropagation();v.currentTime=0;go()});
 v.addEventListener('timeupdate',function(){if(v.duration)prog.style.width=(v.currentTime/v.duration*100)+'%'});
-v.addEventListener('ended',function(){end.classList.add('show')});})();
-</script></body></html>
+v.addEventListener('ended',function(){end.classList.add('show');gc('fine')});
+var started=0;function gc(k){try{var t=document.title.split(' · ')[0];if(window.goatcounter&&goatcounter.count)goatcounter.count({path:k+': '+t,title:t,event:true})}catch(e){}}
+intro.addEventListener('click',function(){if(!started){started=1;gc('avvio')}});})();
+</script>
+<script data-goatcounter="https://d-istanti-d-inverno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
